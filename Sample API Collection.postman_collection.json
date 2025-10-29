@@ -1,0 +1,72 @@
+{
+	"info": {
+		"_postman_id": "6beb0dbf-3368-48a8-b975-01031c91bc26",
+		"name": "Sample API Collection",
+		"description": "Demo collection for GitHub CI/CD integration",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49649936",
+		"_collection_link": "https://karthi7113-6793013.postman.co/workspace/Karthika's-Workspace~9920c054-8fab-42be-88dd-1f2d7df9c25a/collection/49649936-6beb0dbf-3368-48a8-b975-01031c91bc26?action=share&source=collection_link&creator=49649936"
+	},
+	"item": [
+		{
+			"name": "GET Users",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/users",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST Create User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Karthika\",\n    \"email\": \"karthika@example.com\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/users",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"users"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "test",
+			"script": {
+				"exec": [
+					"pm.test(\"Status code is 200 or 201\", function () {",
+					"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+					"});",
+					"",
+					"pm.test(\"Response has JSON content\", function () {",
+					"    pm.response.to.be.json;",
+					"});"
+				],
+				"type": "text/javascript"
+			}
+		}
+	]
+}
